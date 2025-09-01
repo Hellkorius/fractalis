@@ -1,0 +1,10 @@
+OpenAI
+Anthropic
+NVIDIA
+Google
+Tesla
+Bitcoin
+Netflix
+Apple
+Microsoft
+Meta

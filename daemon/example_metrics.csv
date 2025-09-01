@@ -1,0 +1,2 @@
+seed,title,template_id,hook_len,beats_per_min,num_density,proper_noun_density,title_has_number,title_len,thumb_warm_cool,thumb_words,post_hour,platform,impressions,clicks,avg_view_duration,completion_rate,rewatch_rate
+OpenAI,3 OpenAI Facts Real,myth_fact,2.0,60,0.15,0.15,True,23,warm,4,12,shorts,1000,85,21.5,0.74,1.08

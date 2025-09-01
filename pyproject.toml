@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "algodaemon"
+version = "0.1.0"
+description = "The Daemon: algorithm-driven content engine (bandit + reward + grimoire + sigils)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+daemonos = "daemon.orchestrator:main"
+fractals = "fractal.cli:main"

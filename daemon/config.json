@@ -1,0 +1,11 @@
+{
+  "platform": "shorts",
+  "reward_weights": {"ctr": 0.4, "retention": 0.4, "rewatch": 0.2},
+  "constraints": {
+    "hook_max": 2.3,
+    "interrupt_max": 1.2,
+    "min_numbers_per_10s": 1,
+    "min_nouns_per_10s": 1,
+    "reading_grade_max": 6
+  }
+}

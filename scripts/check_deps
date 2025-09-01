@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ok() { printf "[ok] %s\n" "$1"; }
+warn() { printf "[warn] %s\n" "$1"; }
+err() { printf "[err] %s\n" "$1"; }
+
+have() { command -v "$1" >/dev/null 2>&1; }
+
+# ffmpeg
+if have ffmpeg; then
+  ok "ffmpeg present: $(ffmpeg -version | head -n1)"
+else
+  err "ffmpeg missing. Install: Ubuntu: sudo apt-get install ffmpeg | macOS: brew install ffmpeg | Windows: winget install Gyan.FFmpeg"
+fi
+
+# TTS engines
+if have espeak; then ok "TTS: espeak present"; else warn "TTS: espeak missing (optional)"; fi
+if have say; then ok "TTS: say present (macOS)"; fi
+if have pico2wave; then ok "TTS: pico2wave present"; fi
+
+# Claude CLI (optional)
+if have claude; then ok "claude CLI present"; else warn "claude CLI missing (optional). Install: npm i -g @anthropic-ai/claude or see docs."; fi
+
+# moderngl (optional GPU)
+if python3 - <<'PY'
+try:
+  import moderngl
+  print("present")
+except Exception:
+  print("missing")
+PY
+ | grep -q present; then
+  ok "moderngl Python package present"
+else
+  warn "moderngl missing (optional GPU). Install in venv: pip install moderngl"
+fi
+
+# OpenGL context test (optional)
+python3 - <<'PY' >/dev/null 2>&1 || true
+try:
+  import moderngl
+  moderngl.create_standalone_context()
+  print("[ok] OpenGL context: available")
+except Exception as e:
+  print(f"[warn] OpenGL context not available or headless drivers missing: {e}")
+PY
+
+ok "Checked dependencies"
+

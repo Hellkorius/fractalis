@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")"/.. && pwd)"
+VENV="$ROOT/.venv"
+
+if [[ ! -x "$VENV/bin/python" ]]; then
+  echo "[daemon] Creating venv at $VENV"
+  python3 -m venv "$VENV"
+fi
+
+# Install this package into venv if daemon isn't importable
+if ! "$VENV/bin/python" -c "import importlib; import sys; sys.exit(0 if importlib.util.find_spec('daemon') else 1)"; then
+  echo "[daemon] Installing package into venv (editable)"
+  "$VENV/bin/pip" install -e "$ROOT"
+fi
+
+# If user requested GPU for fractal subcommands that might be invoked, we don't need moderngl here.
+# Just run daemonos from venv.
+exec "$VENV/bin/daemonos" "$@"

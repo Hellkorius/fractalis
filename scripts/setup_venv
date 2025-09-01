@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Create a local venv and install optional Python deps
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")"/.. && pwd)"
+VENV="$ROOT/.venv"
+
+if [[ ! -x "$VENV/bin/python" ]]; then
+  echo "[setup] Creating venv at $VENV"
+  python3 -m venv "$VENV"
+fi
+
+echo "[setup] Installing this package (editable)"
+"$VENV/bin/pip" install -e "$ROOT"
+
+echo "[setup] Installing optional GPU dependency: moderngl"
+"$VENV/bin/pip" install moderngl
+
+echo "[setup] Done. Activate with: source .venv/bin/activate"
+
